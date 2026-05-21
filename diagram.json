@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "author": "239X1A04D4 PAPANNAGARI KEERTHI [W]",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": 15.3,
+      "left": 243.3,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 125.4, "left": -211.8, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -106.6,
+      "left": -190.2,
+      "rotate": 270,
+      "attrs": { "hornColor": "#ccc" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo2",
+      "top": -106.6,
+      "left": -75,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo3",
+      "top": -106.6,
+      "left": 30.6,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 181.2,
+      "left": 381,
+      "rotate": 90,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 94.8,
+      "left": 371.4,
+      "rotate": 90,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 133.2,
+      "left": 371.4,
+      "rotate": 90,
+      "attrs": { "color": "purple" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 109.55,
+      "left": 182.4,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 147.95,
+      "left": 182.4,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 195.95,
+      "left": 182.4,
+      "attrs": { "value": "1000" }
+    },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 368.62, "left": 88.72, "attrs": {} }
+  ],
+  "connections": [
+    [ "bb1:15b.i", "r1:2", "green", [ "h0" ] ],
+    [ "bb1:19b.j", "r2:2", "green", [ "h-115.2" ] ],
+    [ "r3:2", "bb1:24b.j", "green", [ "v0", "h123.6" ] ],
+    [ "led3:A", "bb1:20b.h", "", [ "$bb" ] ],
+    [ "led3:C", "bb1:19b.h", "", [ "$bb" ] ],
+    [ "uno:5V", "bb1:bp.9", "red", [ "v163.1", "h464.6", "v-412.8" ] ],
+    [ "uno:3", "r1:1", "green", [ "v-19.2", "h167.2" ] ],
+    [ "uno:4", "r2:1", "green", [ "v19.2", "h176.7" ] ],
+    [ "uno:5", "r3:1", "green", [ "v0" ] ],
+    [ "imu1:SCL", "uno:A5", "green", [ "v-57.6", "h-105.52" ] ],
+    [ "uno:A4", "imu1:SDA", "green", [ "v9.5", "h100.2" ] ],
+    [ "uno:GND.3", "bb1:bn.9", "black", [ "v-240.1", "h340" ] ],
+    [ "servo1:V+", "bb1:bp.5", "green", [ "v-19.2", "h432.1" ] ],
+    [ "servo2:V+", "bb1:bp.3", "green", [ "v0" ] ],
+    [ "servo3:V+", "bb1:bp.2", "green", [ "v0" ] ],
+    [ "servo3:GND", "bb1:bn.6", "black", [ "v9.6", "h201.6" ] ],
+    [ "servo2:GND", "bb1:bn.7", "black", [ "v19.2", "h316.8" ] ],
+    [ "servo1:GND", "bb1:bn.8", "black", [ "v28.8", "h432" ] ],
+    [ "servo3:PWM", "uno:9", "green", [ "v76.8", "h-172.6" ] ],
+    [ "servo2:PWM", "uno:10", "green", [ "v57.6", "h-76.6" ] ],
+    [ "servo1:PWM", "uno:11", "green", [ "v67.2", "h19.4" ] ],
+    [ "led1:A", "bb1:25b.g", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:24b.g", "", [ "$bb" ] ],
+    [ "led2:A", "bb1:16b.h", "", [ "$bb" ] ],
+    [ "led2:C", "bb1:15b.h", "", [ "$bb" ] ],
+    [ "bb1:bn.13", "bb1:16b.i", "green", [ "h49.3", "v1.6" ] ],
+    [ "bb1:bn.16", "bb1:20b.i", "green", [ "h0" ] ],
+    [ "bb1:bp.22", "bb1:25b.h", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
